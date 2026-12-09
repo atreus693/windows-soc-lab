@@ -1,0 +1,173 @@
+{
+  "engine": "WAZUH_VERSION=\"v4.14.11\"",
+  "cases": [
+    {
+      "case": "incident",
+      "records": [
+        4101,
+        4102,
+        4103,
+        4104,
+        4105
+      ],
+      "expected_rules": [
+        100411,
+        100411,
+        100411,
+        100412,
+        100410
+      ],
+      "observed_rules": [
+        100411,
+        100411,
+        100411,
+        100412,
+        100410
+      ],
+      "passed": true
+    },
+    {
+      "case": "below-threshold",
+      "records": [
+        4101,
+        4102,
+        4103
+      ],
+      "expected_rules": [
+        100411,
+        100411,
+        100411
+      ],
+      "observed_rules": [
+        100411,
+        100411,
+        100411
+      ],
+      "passed": true
+    },
+    {
+      "case": "split-source",
+      "records": [
+        4101,
+        4102,
+        4103,
+        4110
+      ],
+      "expected_rules": [
+        100411,
+        100411,
+        100411,
+        100411
+      ],
+      "observed_rules": [
+        100411,
+        100411,
+        100411,
+        100411
+      ],
+      "passed": true
+    },
+    {
+      "case": "split-destination",
+      "records": [
+        4101,
+        4102,
+        4103,
+        4111
+      ],
+      "expected_rules": [
+        100411,
+        100411,
+        100411,
+        100411
+      ],
+      "observed_rules": [
+        100411,
+        100411,
+        100411,
+        100411
+      ],
+      "passed": true
+    },
+    {
+      "case": "interactive-logon",
+      "records": [
+        4101,
+        4102,
+        4103,
+        4112
+      ],
+      "expected_rules": [
+        100411,
+        100411,
+        100411,
+        100410
+      ],
+      "observed_rules": [
+        100411,
+        100411,
+        100411,
+        100410
+      ],
+      "passed": true
+    },
+    {
+      "case": "missing-source",
+      "records": [
+        4101,
+        4102,
+        4103,
+        4113
+      ],
+      "expected_rules": [
+        100411,
+        100411,
+        100411,
+        100410
+      ],
+      "observed_rules": [
+        100411,
+        100411,
+        100411,
+        100410
+      ],
+      "passed": true
+    },
+    {
+      "case": "success-only",
+      "records": [
+        4105
+      ],
+      "expected_rules": [
+        100410
+      ],
+      "observed_rules": [
+        100410
+      ],
+      "passed": true
+    },
+    {
+      "case": "outside-window",
+      "records": [
+        4101,
+        4102,
+        4103,
+        4114
+      ],
+      "wait_before_last_seconds": 33,
+      "expected_rules": [
+        100411,
+        100411,
+        100411,
+        100411
+      ],
+      "observed_rules": [
+        100411,
+        100411,
+        100411,
+        100411
+      ],
+      "passed": true
+    }
+  ]
+}
