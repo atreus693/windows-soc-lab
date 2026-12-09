@@ -1,0 +1,92 @@
+{
+  "data": "synthetic",
+  "seed": 731,
+  "unit": "account-day",
+  "window_sizes": [
+    160,
+    240,
+    200,
+    200
+  ],
+  "operating_points": {
+    "0.05": {
+      "tp": 16,
+      "fp": 9,
+      "tn": 172,
+      "fn": 3,
+      "precision": 0.64,
+      "recall": 0.842,
+      "false_positive_rate": 0.05,
+      "threshold": 0.607893000023626,
+      "calibration_alerts": 9
+    },
+    "0.02": {
+      "tp": 16,
+      "fp": 2,
+      "tn": 179,
+      "fn": 3,
+      "precision": 0.889,
+      "recall": 0.842,
+      "false_positive_rate": 0.011,
+      "threshold": 0.6804997304404743,
+      "calibration_alerts": 3
+    }
+  },
+  "examples": {
+    "true_positive": {
+      "date": "2026-03-17",
+      "user": "lab\\analyst01",
+      "status": "flagged",
+      "evidence": {
+        "max_login_offset_hours": 10.5,
+        "usual_login_hour_utc": 8.5,
+        "new_countries": [
+          "iceland"
+        ],
+        "privileged_sessions": 1,
+        "usual_privileged_sessions": 1.0,
+        "distinct_files_read": 6,
+        "usual_distinct_files_read": 6.0
+      },
+      "score": 0.7210521278081565,
+      "positive": true,
+      "scenario": "unusual login and country"
+    },
+    "false_positive": {
+      "date": "2026-03-17",
+      "user": "lab\\analyst03",
+      "status": "flagged",
+      "evidence": {
+        "max_login_offset_hours": 0.46,
+        "usual_login_hour_utc": 11.88,
+        "new_countries": [
+          "france"
+        ],
+        "privileged_sessions": 1,
+        "usual_privileged_sessions": 0.0,
+        "distinct_files_read": 6,
+        "usual_distinct_files_read": 7.0
+      },
+      "score": 0.7137722563885321,
+      "positive": false,
+      "scenario": "approved travel"
+    },
+    "miss": {
+      "date": "2026-03-21",
+      "user": "lab\\analyst02",
+      "status": "in_range",
+      "evidence": {
+        "max_login_offset_hours": 0.49,
+        "usual_login_hour_utc": 9.95,
+        "new_countries": [],
+        "privileged_sessions": 1,
+        "usual_privileged_sessions": 0.0,
+        "distinct_files_read": 8,
+        "usual_distinct_files_read": 6.0
+      },
+      "score": 0.5141439938008511,
+      "positive": true,
+      "scenario": "in-hours credential misuse"
+    }
+  }
+}

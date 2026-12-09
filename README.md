@@ -4,6 +4,8 @@ Four failed network logons reached a Windows file server in 15 seconds. Eight se
 
 ## Detection
 
+The lab also includes an Isolation Forest detector for successful sign-ins and subsequent account activity. It compares each account with its own history and reports unusual login times, countries, privileged sessions and file reads. [UEBA detector and benchmark](ueba/README.md)
+
 Rule `100411` selects Windows Security event 4625 with logon type 3, a source address and a destination computer. Rule `100412` raises a level-10 alert on the fourth qualifying failure from the same address to the same computer within 30 seconds of manager processing time. The account can vary across failures. Event 4624 supplies context for the investigation. [Wazuh rule](rules/windows_signin.xml)
 
 ## Reproduce the validation
